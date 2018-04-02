@@ -338,7 +338,7 @@ public async System.Threading.Tasks.Task<IActionResult> Index()
             {
                 ViewData["UserId"] = name;
 
-                var mydnvglid = User.MyDnvglId();
+                var mydnvglid = User.MyDnvglId(); //Please refer to the Veracity Claims page
 
                 var serviceSubscription = await GetServiceSubscription(_appSettings.VeracityService.ServiceId, mydnvglid);
 
