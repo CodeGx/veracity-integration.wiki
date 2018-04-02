@@ -327,3 +327,33 @@ public class MSALSessionCache
         }
     }
 ```
+8. **Protect your web action with Authorize attribute**:
+```C#
+[Authorize]
+public async System.Threading.Tasks.Task<IActionResult> Index()
+        {
+            var name = User.DnvglAccountName();
+
+            if (name != null)
+            {
+                ViewData["UserId"] = name;
+
+                var mydnvglid = User.MyDnvglId();
+
+                var serviceSubscription = await GetServiceSubscription(_appSettings.VeracityService.ServiceId, mydnvglid);
+
+                if (serviceSubscription.StartsWith("http"))
+                {
+                    return Redirect(serviceSubscription);
+                }
+                else
+                {
+                    return View();
+                }
+            }
+            else
+            {
+                return RedirectToAction("Error");
+            }
+        }
+```
